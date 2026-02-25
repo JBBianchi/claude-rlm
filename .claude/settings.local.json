@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude -p \"Hello\" --output-format json --json-schema '{\"\"type\"\":\"\"object\"\",\"\"properties\"\":{\"\"greeting\"\":{\"\"type\"\":\"\"string\"\"}}}')",
+      "Bash(claude -p \"What is 2+3?\" --max-turns 1 --output-format json)",
+      "Bash(uv run ruff check --fix .)",
+      "Bash(where uv)",
+      "Bash(ls c:/Dev/Sandbox/rlm/*)",
+      "Bash(.venv/Scripts/ruff.exe*)",
+      "Bash(.venv/Scripts/pytest.exe*)",
+      "Bash(.venv/Scripts/python.exe -m pytest tests/clients/test_claude_code.py -v --tb=long)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(echo \"EXITCODE=$?\")"
+    ]
+  }
+}
