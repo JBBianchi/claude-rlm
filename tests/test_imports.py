@@ -74,6 +74,13 @@ class TestClientImports:
 
         assert LiteLLMClient is not None
 
+    def test_claude_code_client_import(self):
+        """Test ClaudeCodeClient import."""
+        pytest.importorskip("claude_agent_sdk")
+        from rlm.clients.claude_code import ClaudeCodeClient
+
+        assert ClaudeCodeClient is not None
+
     def test_get_client_function(self):
         """Test get_client function import."""
         from rlm.clients import get_client
@@ -323,6 +330,7 @@ class TestImportConflicts:
             ("rlm.clients.anthropic", "anthropic"),
             ("rlm.clients.portkey", "portkey_ai"),
             ("rlm.clients.litellm", "litellm"),
+            ("rlm.clients.claude_code", "claude_agent_sdk"),
             ("rlm.environments.modal_repl", "modal"),
             ("rlm.environments.prime_repl", "prime_sandboxes"),
         ]
@@ -468,6 +476,14 @@ class TestImportCompleteness:
             from rlm.clients.litellm import LiteLLMClient
 
             assert isinstance(LiteLLMClient, type)
+        except Exception:
+            pass
+
+        try:
+            pytest.importorskip("claude_agent_sdk")
+            from rlm.clients.claude_code import ClaudeCodeClient
+
+            assert isinstance(ClaudeCodeClient, type)
         except Exception:
             pass
 

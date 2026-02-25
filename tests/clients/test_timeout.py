@@ -180,3 +180,35 @@ class TestGeminiClientTimeout:
             call_kwargs = mock_genai.call_args[1]
             # Gemini uses milliseconds
             assert call_kwargs["http_options"].timeout == 120000
+
+
+class TestClaudeCodeClientTimeout:
+    """Tests for Claude Code client timeout."""
+
+    def test_timeout_stored_in_client(self):
+        """Timeout should be stored and used by ClaudeCodeClient."""
+        from types import SimpleNamespace
+
+        from rlm.clients.claude_code import ClaudeCodeClient
+
+        async def fake_query(*, prompt, options):
+            _ = (prompt, options)
+            if False:
+                yield  # pragma: no cover
+
+        class FakeClaudeAgentOptions:
+            def __init__(self, **kwargs):
+                self.kwargs = kwargs
+
+        fake_sdk = SimpleNamespace(
+            query=fake_query,
+            ClaudeAgentOptions=FakeClaudeAgentOptions,
+            ResultMessage=object,
+        )
+
+        with patch("rlm.clients.claude_code.importlib.import_module", return_value=fake_sdk):
+            client = ClaudeCodeClient(
+                model_name="claude-sonnet-4-20250514",
+                timeout=120.0,
+            )
+            assert client.timeout == 120.0

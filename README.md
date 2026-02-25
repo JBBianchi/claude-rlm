@@ -115,7 +115,18 @@ export PRIME_API_KEY=...
 
 
 ### Model Providers
-We currently support most major clients (OpenAI, Anthropic), as well as the router platforms (OpenRouter, Portkey, LiteLLM). For local models, we recommend using vLLM (which interfaces with the [OpenAI client](https://github.com/alexzhang13/rlm/blob/main/rlm/clients/openai.py)). To view or add support for more clients, start by looking at [`rlm/clients/`](https://github.com/alexzhang13/rlm/tree/main/rlm/clients).
+We currently support most major clients (OpenAI, Anthropic), the Claude Code Agent SDK (`claude_code` backend), and router platforms (OpenRouter, Portkey, LiteLLM). For local models, we recommend using vLLM (which interfaces with the [OpenAI client](https://github.com/alexzhang13/rlm/blob/main/rlm/clients/openai.py)). To view or add support for more clients, start by looking at [`rlm/clients/`](https://github.com/alexzhang13/rlm/tree/main/rlm/clients).
+
+To enable Claude Code support, install the optional extra:
+```bash
+uv pip install -e ".[claude]"
+```
+
+`claude_code` supports two auth paths:
+- Existing Claude Code CLI auth session (no API key argument required).
+- API key override via `backend_kwargs={"api_key": "..."}`.
+
+If you want to force CLI-session auth, ensure `ANTHROPIC_API_KEY` is unset in your environment.
 
 ## Relevant Reading
 * **[Dec '25]** [Recursive Language Models arXiv](https://arxiv.org/abs/2512.24601)

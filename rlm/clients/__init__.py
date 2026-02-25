@@ -14,7 +14,7 @@ def get_client(
 ) -> BaseLM:
     """
     Routes a specific backend and the args (as a dict) to the appropriate client if supported.
-    Currently supported backends: ['openai']
+    Routes backend kwargs to a concrete LM client implementation.
     """
     if backend == "openai":
         from rlm.clients.openai import OpenAIClient
@@ -57,7 +57,11 @@ def get_client(
         from rlm.clients.azure_openai import AzureOpenAIClient
 
         return AzureOpenAIClient(**backend_kwargs)
+    elif backend == "claude_code":
+        from rlm.clients.claude_code import ClaudeCodeClient
+
+        return ClaudeCodeClient(**backend_kwargs)
     else:
         raise ValueError(
-            f"Unknown backend: {backend}. Supported backends: ['openai', 'vllm', 'portkey', 'openrouter', 'litellm', 'anthropic', 'azure_openai', 'gemini', 'vercel']"
+            f"Unknown backend: {backend}. Supported backends: ['openai', 'vllm', 'portkey', 'openrouter', 'litellm', 'anthropic', 'azure_openai', 'gemini', 'vercel', 'claude_code']"
         )
